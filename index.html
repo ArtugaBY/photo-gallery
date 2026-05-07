@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <title>NEON GALLERY // Киберпанк каталог</title>
+  <title>ГАЛЕРЕЯ // Киберпанк каталог</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
 
@@ -24,6 +24,7 @@
       --text-secondary: #8892b0;
       --danger: #ff3860;
       --success: #00ff88;
+      --warning: #ffaa00;
     }
 
     body {
@@ -63,7 +64,6 @@
       z-index: 1;
     }
 
-    /* Хедер с неоном */
     .cyber-header {
       display: flex;
       justify-content: space-between;
@@ -111,9 +111,34 @@
       font-size: 1.2rem;
       letter-spacing: 0.1em;
       box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
-    /* Блок авторизации */
+    .storage-bar {
+      width: 100px;
+      height: 8px;
+      background: rgba(0, 240, 255, 0.2);
+      border: 1px solid rgba(0, 240, 255, 0.5);
+      overflow: hidden;
+    }
+
+    .storage-fill {
+      height: 100%;
+      background: var(--neon-cyan);
+      transition: width 0.5s;
+    }
+
+    .storage-fill.warning {
+      background: var(--warning);
+    }
+
+    .storage-fill.danger {
+      background: var(--danger);
+    }
+
     .auth-section {
       background: rgba(20, 20, 30, 0.9);
       border: 2px solid rgba(255, 0, 255, 0.4);
@@ -195,6 +220,16 @@
       box-shadow: 0 0 30px rgba(255, 56, 96, 0.5);
     }
 
+    .btn-cyber.success {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .btn-cyber.success:hover {
+      background: rgba(0, 255, 136, 0.1);
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+    }
+
     .user-status {
       color: var(--success);
       font-family: 'Orbitron', monospace;
@@ -203,7 +238,6 @@
       margin-top: 0.5rem;
     }
 
-    /* Форма добавления */
     .add-section {
       background: rgba(20, 20, 30, 0.8);
       border: 2px solid rgba(0, 240, 255, 0.2);
@@ -213,18 +247,45 @@
       backdrop-filter: blur(10px);
     }
 
-    .input-group {
+    .add-section-header {
       display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
 
-    .input-group label {
+    .quality-selector {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .quality-btn {
+      background: transparent;
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: var(--text-secondary);
+      padding: 0.4rem 1rem;
+      cursor: pointer;
       font-family: 'Orbitron', monospace;
-      font-size: 0.8rem;
-      letter-spacing: 0.2em;
+      font-size: 0.7rem;
+      transition: all 0.3s;
+      letter-spacing: 0.05em;
+    }
+
+    .quality-btn.active {
+      border-color: var(--neon-cyan);
       color: var(--neon-cyan);
-      text-transform: uppercase;
+      background: rgba(0, 240, 255, 0.1);
+    }
+
+    .quality-hint {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-left: auto;
     }
 
     .file-upload {
@@ -255,9 +316,53 @@
     .file-name {
       color: var(--text-secondary);
       font-size: 0.9rem;
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    /* Галерея */
+    .batch-list {
+      margin-top: 1rem;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      padding: 1rem;
+      max-height: 150px;
+      overflow-y: auto;
+      border-radius: 0.3rem;
+    }
+
+    .batch-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .batch-item:last-child {
+      border-bottom: none;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(0, 240, 255, 0.2);
+      margin-top: 1rem;
+      border-radius: 2px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--neon-cyan);
+      transition: width 0.3s;
+      width: 0%;
+    }
+
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -285,6 +390,11 @@
       object-fit: cover;
       cursor: pointer;
       border-bottom: 2px solid rgba(0, 240, 255, 0.2);
+      transition: all 0.3s;
+    }
+
+    .card-img:hover {
+      filter: brightness(1.2);
     }
 
     .card-overlay {
@@ -303,6 +413,8 @@
       justify-content: space-between;
       align-items: center;
       background: rgba(0, 0, 0, 0.5);
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
     .card-date {
@@ -310,6 +422,12 @@
       font-size: 0.7rem;
       color: var(--neon-cyan);
       letter-spacing: 0.1em;
+    }
+
+    .card-size {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.6rem;
+      color: var(--text-secondary);
     }
 
     .delete-btn {
@@ -340,6 +458,79 @@
       opacity: 0.6;
     }
 
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 80vh;
+      object-fit: contain;
+      border: 2px solid var(--neon-cyan);
+      box-shadow: 0 0 50px rgba(0, 240, 255, 0.3);
+      border-radius: 8px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: var(--neon-cyan);
+      font-size: 3rem;
+      font-family: 'Orbitron', monospace;
+      cursor: pointer;
+      z-index: 10000;
+      transition: all 0.3s;
+    }
+
+    .lightbox-close:hover {
+      color: var(--danger);
+      text-shadow: 0 0 20px var(--danger);
+    }
+
+    .lightbox-info {
+      color: var(--neon-cyan);
+      font-family: 'Orbitron', monospace;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--neon-cyan);
+      font-size: 3rem;
+      cursor: pointer;
+      z-index: 10000;
+      padding: 1rem;
+      transition: all 0.3s;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .lightbox-nav.prev { left: 20px; }
+    .lightbox-nav.next { right: 20px; }
+    .lightbox-nav:hover {
+      color: var(--neon-magenta);
+      text-shadow: 0 0 20px var(--neon-magenta);
+    }
+
     @media (max-width: 768px) {
       .cyber-header {
         flex-direction: column;
@@ -348,62 +539,101 @@
       .logo {
         font-size: 1.8rem;
       }
+      .lightbox-img {
+        max-width: 95%;
+        max-height: 70vh;
+      }
+      .lightbox-nav {
+        font-size: 2rem;
+      }
     }
   </style>
 </head>
 <body>
   <div class="scanlines"></div>
   
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <span class="lightbox-nav prev" id="lightboxPrev">&lt;</span>
+    <span class="lightbox-nav next" id="lightboxNext">&gt;</span>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Просмотр фото">
+    <div class="lightbox-info" id="lightboxInfo"></div>
+  </div>
+
   <div class="app-container">
-    <!-- Киберпанк заголовок -->
     <div class="cyber-header">
-      <div class="logo">NEON GALLERY</div>
+      <div class="logo">ГАЛЕРЕЯ</div>
       <div class="counter-badge">
-        [ <span id="photoCounter">0</span> ] IMAGES
+        [ <span id="photoCounter">0</span> ] ФОТО
+        <div class="storage-bar" title="Заполнение хранилища">
+          <div class="storage-fill" id="storageFill" style="width: 0%"></div>
+        </div>
       </div>
     </div>
 
-    <!-- Блок авторизации -->
     <div class="auth-section" id="authBlock">
       <div class="auth-form">
         <input type="password" id="adminPassword" class="input-cyber" placeholder="ВВЕДИТЕ КОД ДОСТУПА">
         <button class="btn-cyber" id="loginBtn">◈ ВОЙТИ</button>
         <button class="btn-cyber danger" id="logoutBtn" style="display:none;">◈ ВЫЙТИ</button>
       </div>
-      <div class="user-status" id="userStatus">[ STATUS: GUEST ]</div>
+      <div class="user-status" id="userStatus">[ СТАТУС: ГОСТЬ ]</div>
     </div>
 
-    <!-- Добавление фото (скрыто для гостей) -->
     <div class="add-section" id="addPhotoSection" style="display:none;">
+      <div class="add-section-header">
+        <span style="color:var(--neon-cyan); font-family:'Orbitron',monospace;">◈ ДОБАВЛЕНИЕ ФОТО</span>
+        <span style="color:var(--text-secondary); font-size:0.8rem;">Можно выбрать сразу несколько файлов</span>
+      </div>
+      
       <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end;">
         <div class="input-group" style="flex:2; min-width:250px;">
-          <label>◈ URL ИЗОБРАЖЕНИЯ</label>
-          <input type="url" id="urlInput" class="input-cyber" placeholder="https://...">
+          <label>◈ URL ИЗОБРАЖЕНИЙ (по одному на строку)</label>
+          <textarea id="urlInput" class="input-cyber" placeholder="https://..." rows="3" style="resize:vertical;"></textarea>
         </div>
         <div class="file-upload">
-          <label for="fileInput" class="file-label">ЗАГРУЗИТЬ ФАЙЛ</label>
-          <input type="file" id="fileInput" accept="image/*" style="display:none;">
+          <label for="fileInput" class="file-label">ВЫБРАТЬ ФАЙЛЫ</label>
+          <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
           <span id="fileNamePreview" class="file-name"></span>
         </div>
-        <button class="btn-cyber magenta" id="addPhotoBtn">ДОБАВИТЬ</button>
+        <button class="btn-cyber magenta" id="addPhotoBtn">ДОБАВИТЬ ВСЁ</button>
       </div>
+      
+      <div class="quality-selector">
+        <span style="color:var(--neon-cyan);font-size:0.8rem;">Качество сжатия:</span>
+        <button class="quality-btn active" data-quality="low">LOW (±50KB)</button>
+        <button class="quality-btn" data-quality="medium">MED (±150KB)</button>
+        <button class="quality-btn" data-quality="high">HIGH (±500KB)</button>
+        <span class="quality-hint" id="qualityHint">Меньше размер — больше фото поместится</span>
+      </div>
+      
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      
+      <div class="batch-list" id="batchList" style="display:none;"></div>
     </div>
 
-    <!-- Галерея -->
     <div id="galleryContainer" class="gallery-grid"></div>
   </div>
 
   <script>
     (function() {
-      // Конфигурация
-      const ADMIN_PASSWORD = "cyber2077"; // Пароль администратора (измените на свой!)
-      const STORAGE_KEY = "cyber_gallery_photos_v2";
+      const ADMIN_PASSWORD = "cyber2077";
+      const STORAGE_KEY = "cyber_gallery_photos_v3";
+      const MAX_STORAGE = 5 * 1024 * 1024;
       
-      // Состояние
       let photos = [];
       let isAdmin = false;
+      let quality = 'low';
+      let currentLightboxIndex = -1;
 
-      // DOM элементы
+      const qualitySettings = {
+        low: { maxWidth: 400, maxHeight: 400, quality: 0.3 },
+        medium: { maxWidth: 800, maxHeight: 800, quality: 0.5 },
+        high: { maxWidth: 1200, maxHeight: 1200, quality: 0.7 }
+      };
+
       const galleryEl = document.getElementById("galleryContainer");
       const urlInput = document.getElementById("urlInput");
       const fileInput = document.getElementById("fileInput");
@@ -415,52 +645,178 @@
       const logoutBtn = document.getElementById("logoutBtn");
       const userStatus = document.getElementById("userStatus");
       const addPhotoSection = document.getElementById("addPhotoSection");
+      const storageFill = document.getElementById("storageFill");
+      const qualityHint = document.getElementById("qualityHint");
+      const progressBar = document.getElementById("progressBar");
+      const progressFill = document.getElementById("progressFill");
+      const batchList = document.getElementById("batchList");
+      
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxClose = document.getElementById("lightboxClose");
+      const lightboxInfo = document.getElementById("lightboxInfo");
+      const lightboxPrev = document.getElementById("lightboxPrev");
+      const lightboxNext = document.getElementById("lightboxNext");
 
-      // Загрузка фото из localStorage
+      function compressImage(dataURL, settings) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let { width, height } = img;
+            
+            if (width > settings.maxWidth) {
+              height = (settings.maxWidth / width) * height;
+              width = settings.maxWidth;
+            }
+            if (height > settings.maxHeight) {
+              width = (settings.maxHeight / height) * width;
+              height = settings.maxHeight;
+            }
+            
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', settings.quality));
+          };
+          img.onerror = () => resolve(dataURL);
+          img.src = dataURL;
+        });
+      }
+
+      function getStorageUsed() {
+        let total = 0;
+        for (let key in localStorage) {
+          if (localStorage.hasOwnProperty(key)) {
+            total += localStorage[key].length * 2;
+          }
+        }
+        return total;
+      }
+
+      function updateStorageIndicator() {
+        const used = getStorageUsed();
+        const percent = Math.min((used / MAX_STORAGE) * 100, 100);
+        storageFill.style.width = percent + '%';
+        
+        storageFill.classList.remove('warning', 'danger');
+        if (percent > 80) storageFill.classList.add('danger');
+        else if (percent > 60) storageFill.classList.add('warning');
+      }
+
       function loadPhotos() {
         try {
           const stored = localStorage.getItem(STORAGE_KEY);
           photos = stored ? JSON.parse(stored) : [];
         } catch (e) {
+          console.error('Ошибка загрузки:', e);
           photos = [];
+          localStorage.removeItem(STORAGE_KEY);
+        }
+        updateStorageIndicator();
+      }
+
+      function savePhotos() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
+          updateStorageIndicator();
+        } catch (e) {
+          if (e.name === 'QuotaExceededError') {
+            alert('[ХРАНИЛИЩЕ ПЕРЕПОЛНЕНО]\n\nУдалите старые фото или используйте URL.\nОсвободите место для новых фото.');
+          } else {
+            alert('[ОШИБКА СОХРАНЕНИЯ] ' + e.message);
+          }
         }
       }
 
-      // Сохранение фото
-      function savePhotos() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
-      }
-
-      // Генератор ID
       function generateId() {
         return 'cyber_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
       }
 
-      // Отрисовка галереи
+      function getPhotoSize(photo) {
+        if (photo.dataURL.startsWith('http')) return '∞ (URL)';
+        const sizeInBytes = (photo.dataURL.length * 0.75);
+        if (sizeInBytes > 1024 * 1024) return (sizeInBytes / (1024 * 1024)).toFixed(1) + ' MB';
+        return (sizeInBytes / 1024).toFixed(0) + ' KB';
+      }
+
+      function openLightbox(index) {
+        if (index < 0 || index >= photos.length) return;
+        currentLightboxIndex = index;
+        const photo = photos[index];
+        lightboxImg.src = photo.dataURL;
+        const dateStr = new Date(photo.addedAt).toLocaleDateString('ru-RU', {
+          day: '2-digit', month: '2-digit', year: '2-digit', 
+          hour: '2-digit', minute: '2-digit'
+        });
+        lightboxInfo.textContent = `📅 ${dateStr} | ${index + 1} из ${photos.length} | ← → для навигации`;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+        currentLightboxIndex = -1;
+      }
+
+      function navigateLightbox(direction) {
+        if (currentLightboxIndex === -1) return;
+        let newIndex = currentLightboxIndex + direction;
+        if (newIndex < 0) newIndex = photos.length - 1;
+        if (newIndex >= photos.length) newIndex = 0;
+        openLightbox(newIndex);
+      }
+
       function renderGallery() {
         if (photos.length === 0) {
-          galleryEl.innerHTML = '<div class="empty-message">[ NO DATA IN MEMORY BANK ]</div>';
+          galleryEl.innerHTML = '<div class="empty-message">[ НЕТ ДАННЫХ В ХРАНИЛИЩЕ ]</div>';
           photoCounterSpan.textContent = '0';
           return;
         }
 
-        galleryEl.innerHTML = photos.map(photo => `
-          <div class="card">
-            <div class="card-overlay"></div>
-            <img class="card-img" src="${photo.dataURL}" alt="gallery" loading="lazy" 
-                 onclick="window.open('${photo.dataURL}', '_blank')"
-                 onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22250%22><rect fill=%22%230a0a0a%22 width=%22250%22 height=%22250%22/><text x=%2250%22 y=%22130%22 fill=%22%2300f0ff%22>ERROR</text></svg>'">
-            <div class="card-info">
-              <span class="card-date">${new Date(photo.addedAt).toLocaleDateString('ru-RU', {day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit'})}</span>
-              ${isAdmin ? `<button class="delete-btn" onclick="window.deletePhoto('${photo.id}')">DELETE</button>` : ''}
+        galleryEl.innerHTML = photos.map((photo, index) => {
+          const dateStr = new Date(photo.addedAt).toLocaleDateString('ru-RU', {
+            day: '2-digit', month: '2-digit', year: '2-digit', 
+            hour: '2-digit', minute: '2-digit'
+          });
+          
+          return `
+            <div class="card">
+              <div class="card-overlay"></div>
+              <img class="card-img" src="${photo.dataURL}" alt="gallery" loading="lazy" 
+                   data-index="${index}"
+                   onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22250%22><rect fill=%22%230a0a0a%22 width=%22250%22 height=%22250%22/><text x=%2250%22 y=%22130%22 fill=%22%2300f0ff%22>ERROR</text></svg>'">
+              <div class="card-info">
+                <span class="card-date">${dateStr}</span>
+                <span class="card-size">${getPhotoSize(photo)}</span>
+                ${isAdmin ? `<button class="delete-btn" data-delete-id="${photo.id}">УДАЛИТЬ</button>` : ''}
+              </div>
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
 
         photoCounterSpan.textContent = photos.length;
+
+        document.querySelectorAll('.card-img').forEach(img => {
+          img.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const index = parseInt(img.getAttribute('data-index'));
+            if (!isNaN(index)) openLightbox(index);
+          });
+        });
+
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-delete-id');
+            if (id) window.deletePhoto(id);
+          });
+        });
       }
 
-      // Удаление фото (глобальная функция для onclick)
       window.deletePhoto = function(id) {
         if (!isAdmin) return;
         photos = photos.filter(p => p.id !== id);
@@ -468,47 +824,146 @@
         renderGallery();
       };
 
-      // Добавление фото по URL
-      async function addPhotoFromURL(url) {
-        if (!url.startsWith('http')) {
-          alert('[ERROR] Некорректный URL');
-          return;
+      async function addPhotosFromURLs(urls) {
+        const validUrls = urls.filter(url => url.startsWith('http'));
+        if (validUrls.length === 0) {
+          alert('[ERROR] Нет корректных URL');
+          return 0;
         }
-        
-        photos.push({
-          id: generateId(),
-          dataURL: url,
-          addedAt: new Date().toISOString()
-        });
+
+        let addedCount = 0;
+        for (const url of validUrls) {
+          photos.push({
+            id: generateId(),
+            dataURL: url,
+            addedAt: new Date().toISOString(),
+            type: 'url'
+          });
+          addedCount++;
+        }
         
         savePhotos();
         renderGallery();
-        urlInput.value = '';
+        return addedCount;
       }
 
-      // Добавление фото из файла
-      async function addPhotoFromFile(file) {
-        if (!file.type.startsWith('image/')) {
-          alert('[ERROR] Только изображения');
+      async function addPhotosFromFiles(files) {
+        if (files.length === 0) return 0;
+        
+        const settings = qualitySettings[quality];
+        let addedCount = 0;
+        const totalFiles = files.length;
+        
+        progressBar.style.display = 'block';
+        progressFill.style.width = '0%';
+        
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          
+          if (!file.type.startsWith('image/')) continue;
+          if (file.size > 10 * 1024 * 1024) {
+            console.warn(`Файл ${file.name} слишком большой, пропущен`);
+            continue;
+          }
+          
+          try {
+            const dataURL = await readFileAsDataURL(file);
+            const compressed = await compressImage(dataURL, settings);
+            
+            photos.push({
+              id: generateId(),
+              dataURL: compressed,
+              addedAt: new Date().toISOString(),
+              type: 'compressed'
+            });
+            addedCount++;
+            
+            const progress = ((i + 1) / totalFiles) * 100;
+            progressFill.style.width = progress + '%';
+            
+          } catch (err) {
+            console.error(`Ошибка обработки ${file.name}:`, err);
+          }
+        }
+        
+        progressBar.style.display = 'none';
+        progressFill.style.width = '0%';
+        
+        savePhotos();
+        renderGallery();
+        return addedCount;
+      }
+
+      function readFileAsDataURL(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function updateBatchPreview(files) {
+        if (files.length === 0) {
+          batchList.style.display = 'none';
+          fileNamePreview.textContent = '';
+          return;
+        }
+        
+        batchList.style.display = 'block';
+        let html = `<div style="color:var(--neon-cyan);margin-bottom:0.5rem;">Выбрано файлов: ${files.length}</div>`;
+        Array.from(files).slice(0, 10).forEach(file => {
+          const size = (file.size / 1024).toFixed(0);
+          html += `<div class="batch-item"><span>📁 ${file.name}</span><span>${size} KB</span></div>`;
+        });
+        if (files.length > 10) {
+          html += `<div class="batch-item" style="color:var(--neon-cyan);">... и ещё ${files.length - 10} файлов</div>`;
+        }
+        batchList.innerHTML = html;
+        fileNamePreview.textContent = `Выбрано: ${files.length} файл(ов)`;
+      }
+
+      async function handleAddPhotos() {
+        if (!isAdmin) return;
+        
+        const urlText = urlInput.value.trim();
+        const files = fileInput.files;
+        const urls = urlText ? urlText.split('\n').map(u => u.trim()).filter(u => u) : [];
+        
+        if (urls.length === 0 && files.length === 0) {
+          alert('[ERROR] Введите URL или выберите файлы');
           return;
         }
 
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          photos.push({
-            id: generateId(),
-            dataURL: e.target.result,
-            addedAt: new Date().toISOString()
-          });
-          savePhotos();
-          renderGallery();
-          fileInput.value = '';
-          fileNamePreview.textContent = '';
-        };
-        reader.readAsDataURL(file);
+        addBtn.disabled = true;
+        addBtn.textContent = 'ЗАГРУЗКА...';
+        
+        let totalAdded = 0;
+        
+        if (urls.length > 0) {
+          const addedURLs = await addPhotosFromURLs(urls);
+          totalAdded += addedURLs;
+        }
+        
+        if (files.length > 0) {
+          const addedFiles = await addPhotosFromFiles(files);
+          totalAdded += addedFiles;
+        }
+        
+        urlInput.value = '';
+        fileInput.value = '';
+        fileNamePreview.textContent = '';
+        batchList.style.display = 'none';
+        
+        addBtn.disabled = false;
+        addBtn.textContent = 'ДОБАВИТЬ ВСЁ';
+        
+        if (totalAdded > 0) {
+          qualityHint.textContent = `✓ Добавлено: ${totalAdded} фото`;
+          setTimeout(() => qualityHint.textContent = 'Меньше размер — больше фото поместится', 3000);
+        }
       }
 
-      // Авторизация
       function login() {
         if (adminPassword.value === ADMIN_PASSWORD) {
           isAdmin = true;
@@ -516,7 +971,7 @@
           updateUI();
           adminPassword.value = '';
         } else {
-          alert('[ACCESS DENIED] Неверный код доступа');
+          alert('[ДОСТУП ЗАПРЕЩЁН] Неверный код доступа');
         }
       }
 
@@ -526,58 +981,71 @@
         updateUI();
       }
 
-      // Обновление интерфейса
       function updateUI() {
         if (isAdmin) {
           loginBtn.style.display = 'none';
           logoutBtn.style.display = 'inline-block';
-          userStatus.innerHTML = '[ STATUS: <span style="color:#00ff88;">ADMIN</span> ]';
+          userStatus.innerHTML = '[ СТАТУС: <span style="color:#00ff88;">АДМИН</span> ]';
           addPhotoSection.style.display = 'block';
         } else {
           loginBtn.style.display = 'inline-block';
           logoutBtn.style.display = 'none';
-          userStatus.innerHTML = '[ STATUS: <span style="color:#ff3860;">GUEST</span> ]';
+          userStatus.innerHTML = '[ СТАТУС: <span style="color:#ff3860;">ГОСТЬ</span> ]';
           addPhotoSection.style.display = 'none';
         }
         renderGallery();
       }
 
-      // Инициализация
       function init() {
         loadPhotos();
         
-        // Проверка сессии
         isAdmin = sessionStorage.getItem('cyber_admin') === 'true';
         updateUI();
 
-        // Обработчики событий
         loginBtn.addEventListener('click', login);
         logoutBtn.addEventListener('click', logout);
-        
         adminPassword.addEventListener('keypress', (e) => {
           if (e.key === 'Enter') login();
         });
 
-        addBtn.addEventListener('click', () => {
-          if (!isAdmin) return;
-          
-          const url = urlInput.value.trim();
-          const file = fileInput.files[0];
-
-          if (url) addPhotoFromURL(url);
-          if (file) addPhotoFromFile(file);
-          
-          if (!url && !file) {
-            alert('[ERROR] Введите URL или выберите файл');
-          }
-        });
+        addBtn.addEventListener('click', handleAddPhotos);
 
         fileInput.addEventListener('change', (e) => {
-          fileNamePreview.textContent = e.target.files[0]?.name || '';
+          updateBatchPreview(e.target.files);
         });
+
+        document.querySelectorAll('.quality-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.quality-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            quality = btn.dataset.quality;
+          });
+        });
+
+        // Лайтбокс управление
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+        lightboxPrev.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navigateLightbox(-1);
+        });
+        lightboxNext.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navigateLightbox(1);
+        });
+        
+        document.addEventListener('keydown', (e) => {
+          if (!lightbox.classList.contains('active')) return;
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') navigateLightbox(-1);
+          if (e.key === 'ArrowRight') navigateLightbox(1);
+        });
+
+        setInterval(updateStorageIndicator, 5000);
       }
 
-      // Запуск
       window.addEventListener('DOMContentLoaded', init);
     })();
   </script>
