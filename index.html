@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>NEON GALLERY // Киберпанк каталог</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --neon-cyan: #00f0ff;
+      --neon-magenta: #ff00ff;
+      --neon-yellow: #f5e838;
+      --dark-bg: #0a0a0a;
+      --dark-card: #121215;
+      --grid-color: #1a1a2e;
+      --text-primary: #e0e0ff;
+      --text-secondary: #8892b0;
+      --danger: #ff3860;
+      --success: #00ff88;
+    }
+
+    body {
+      background: var(--dark-bg);
+      background-image: 
+        linear-gradient(0deg, transparent 24%, rgba(0, 240, 255, 0.03) 25%, rgba(0, 240, 255, 0.03) 26%, transparent 27%, transparent 74%, rgba(0, 240, 255, 0.03) 75%, rgba(0, 240, 255, 0.03) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, rgba(255, 0, 255, 0.03) 25%, rgba(255, 0, 255, 0.03) 26%, transparent 27%, transparent 74%, rgba(255, 0, 255, 0.03) 75%, rgba(255, 0, 255, 0.03) 76%, transparent 77%, transparent);
+      background-size: 50px 50px;
+      font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    .scanlines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15) 0px,
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    .app-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Хедер с неоном */
+    .cyber-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 1.5rem 2rem;
+      background: rgba(10, 10, 20, 0.8);
+      border: 2px solid rgba(0, 240, 255, 0.3);
+      border-radius: 0.5rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.1), inset 0 0 30px rgba(0, 240, 255, 0.05);
+      margin-bottom: 2rem;
+      clip-path: polygon(0 0, 100% 0, 98% 100%, 2% 100%);
+    }
+
+    .logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 2.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 40px rgba(0, 240, 255, 0.5);
+      animation: glitch 3s infinite;
+    }
+
+    @keyframes glitch {
+      0%, 100% { transform: translate(0); }
+      92% { transform: translate(-2px, 2px); }
+      94% { transform: translate(2px, -2px); }
+      96% { transform: translate(-1px, -1px); }
+      98% { transform: translate(1px, 1px); }
+    }
+
+    .counter-badge {
+      background: #000;
+      border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 0.5rem 1.5rem;
+      font-family: 'Orbitron', monospace;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+    }
+
+    /* Блок авторизации */
+    .auth-section {
+      background: rgba(20, 20, 30, 0.9);
+      border: 2px solid rgba(255, 0, 255, 0.4);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 40px rgba(255, 0, 255, 0.1);
+    }
+
+    .auth-form {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .input-cyber {
+      background: #000;
+      border: 2px solid rgba(0, 240, 255, 0.4);
+      color: var(--neon-cyan);
+      padding: 0.8rem 1.5rem;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      outline: none;
+      transition: all 0.3s;
+      min-width: 200px;
+    }
+
+    .input-cyber:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+    }
+
+    .input-cyber::placeholder {
+      color: rgba(0, 240, 255, 0.3);
+    }
+
+    .btn-cyber {
+      background: transparent;
+      border: 2px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 0.8rem 2rem;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-cyber:hover {
+      background: rgba(0, 240, 255, 0.1);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-cyber.magenta {
+      border-color: var(--neon-magenta);
+      color: var(--neon-magenta);
+    }
+
+    .btn-cyber.magenta:hover {
+      background: rgba(255, 0, 255, 0.1);
+      box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+    }
+
+    .btn-cyber.danger {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .btn-cyber.danger:hover {
+      background: rgba(255, 56, 96, 0.1);
+      box-shadow: 0 0 30px rgba(255, 56, 96, 0.5);
+    }
+
+    .user-status {
+      color: var(--success);
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      margin-top: 0.5rem;
+    }
+
+    /* Форма добавления */
+    .add-section {
+      background: rgba(20, 20, 30, 0.8);
+      border: 2px solid rgba(0, 240, 255, 0.2);
+      border-radius: 0.5rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .input-group label {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+    }
+
+    .file-upload {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .file-label {
+      background: rgba(0, 240, 255, 0.05);
+      border: 2px dashed rgba(0, 240, 255, 0.4);
+      color: var(--neon-cyan);
+      padding: 0.8rem 1.5rem;
+      cursor: pointer;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      transition: all 0.3s;
+    }
+
+    .file-label:hover {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 240, 255, 0.1);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    }
+
+    .file-name {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Галерея */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: rgba(20, 20, 30, 0.9);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 0.5rem;
+      overflow: hidden;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      cursor: pointer;
+      border-bottom: 2px solid rgba(0, 240, 255, 0.2);
+    }
+
+    .card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(0, 240, 255, 0.1));
+      pointer-events: none;
+    }
+
+    .card-info {
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .card-date {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      color: var(--neon-cyan);
+      letter-spacing: 0.1em;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      padding: 0.3rem 0.8rem;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .delete-btn:hover {
+      background: rgba(255, 56, 96, 0.2);
+      box-shadow: 0 0 20px rgba(255, 56, 96, 0.4);
+    }
+
+    .empty-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem;
+      color: var(--neon-cyan);
+      font-family: 'Orbitron', monospace;
+      font-size: 1.2rem;
+      letter-spacing: 0.2em;
+      border: 2px dashed rgba(0, 240, 255, 0.2);
+      opacity: 0.6;
+    }
+
+    @media (max-width: 768px) {
+      .cyber-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .logo {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scanlines"></div>
+  
+  <div class="app-container">
+    <!-- Киберпанк заголовок -->
+    <div class="cyber-header">
+      <div class="logo">NEON GALLERY</div>
+      <div class="counter-badge">
+        [ <span id="photoCounter">0</span> ] IMAGES
+      </div>
+    </div>
+
+    <!-- Блок авторизации -->
+    <div class="auth-section" id="authBlock">
+      <div class="auth-form">
+        <input type="password" id="adminPassword" class="input-cyber" placeholder="ВВЕДИТЕ КОД ДОСТУПА">
+        <button class="btn-cyber" id="loginBtn">◈ ВОЙТИ</button>
+        <button class="btn-cyber danger" id="logoutBtn" style="display:none;">◈ ВЫЙТИ</button>
+      </div>
+      <div class="user-status" id="userStatus">[ STATUS: GUEST ]</div>
+    </div>
+
+    <!-- Добавление фото (скрыто для гостей) -->
+    <div class="add-section" id="addPhotoSection" style="display:none;">
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end;">
+        <div class="input-group" style="flex:2; min-width:250px;">
+          <label>◈ URL ИЗОБРАЖЕНИЯ</label>
+          <input type="url" id="urlInput" class="input-cyber" placeholder="https://...">
+        </div>
+        <div class="file-upload">
+          <label for="fileInput" class="file-label">ЗАГРУЗИТЬ ФАЙЛ</label>
+          <input type="file" id="fileInput" accept="image/*" style="display:none;">
+          <span id="fileNamePreview" class="file-name"></span>
+        </div>
+        <button class="btn-cyber magenta" id="addPhotoBtn">ДОБАВИТЬ</button>
+      </div>
+    </div>
+
+    <!-- Галерея -->
+    <div id="galleryContainer" class="gallery-grid"></div>
+  </div>
+
+  <script>
+    (function() {
+      // Конфигурация
+      const ADMIN_PASSWORD = "cyber2077"; // Пароль администратора (измените на свой!)
+      const STORAGE_KEY = "cyber_gallery_photos_v2";
+      
+      // Состояние
+      let photos = [];
+      let isAdmin = false;
+
+      // DOM элементы
+      const galleryEl = document.getElementById("galleryContainer");
+      const urlInput = document.getElementById("urlInput");
+      const fileInput = document.getElementById("fileInput");
+      const fileNamePreview = document.getElementById("fileNamePreview");
+      const addBtn = document.getElementById("addPhotoBtn");
+      const photoCounterSpan = document.getElementById("photoCounter");
+      const adminPassword = document.getElementById("adminPassword");
+      const loginBtn = document.getElementById("loginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const userStatus = document.getElementById("userStatus");
+      const addPhotoSection = document.getElementById("addPhotoSection");
+
+      // Загрузка фото из localStorage
+      function loadPhotos() {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          photos = stored ? JSON.parse(stored) : [];
+        } catch (e) {
+          photos = [];
+        }
+      }
+
+      // Сохранение фото
+      function savePhotos() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
+      }
+
+      // Генератор ID
+      function generateId() {
+        return 'cyber_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+      }
+
+      // Отрисовка галереи
+      function renderGallery() {
+        if (photos.length === 0) {
+          galleryEl.innerHTML = '<div class="empty-message">[ NO DATA IN MEMORY BANK ]</div>';
+          photoCounterSpan.textContent = '0';
+          return;
+        }
+
+        galleryEl.innerHTML = photos.map(photo => `
+          <div class="card">
+            <div class="card-overlay"></div>
+            <img class="card-img" src="${photo.dataURL}" alt="gallery" loading="lazy" 
+                 onclick="window.open('${photo.dataURL}', '_blank')"
+                 onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22250%22><rect fill=%22%230a0a0a%22 width=%22250%22 height=%22250%22/><text x=%2250%22 y=%22130%22 fill=%22%2300f0ff%22>ERROR</text></svg>'">
+            <div class="card-info">
+              <span class="card-date">${new Date(photo.addedAt).toLocaleDateString('ru-RU', {day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit'})}</span>
+              ${isAdmin ? `<button class="delete-btn" onclick="window.deletePhoto('${photo.id}')">DELETE</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+
+        photoCounterSpan.textContent = photos.length;
+      }
+
+      // Удаление фото (глобальная функция для onclick)
+      window.deletePhoto = function(id) {
+        if (!isAdmin) return;
+        photos = photos.filter(p => p.id !== id);
+        savePhotos();
+        renderGallery();
+      };
+
+      // Добавление фото по URL
+      async function addPhotoFromURL(url) {
+        if (!url.startsWith('http')) {
+          alert('[ERROR] Некорректный URL');
+          return;
+        }
+        
+        photos.push({
+          id: generateId(),
+          dataURL: url,
+          addedAt: new Date().toISOString()
+        });
+        
+        savePhotos();
+        renderGallery();
+        urlInput.value = '';
+      }
+
+      // Добавление фото из файла
+      async function addPhotoFromFile(file) {
+        if (!file.type.startsWith('image/')) {
+          alert('[ERROR] Только изображения');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          photos.push({
+            id: generateId(),
+            dataURL: e.target.result,
+            addedAt: new Date().toISOString()
+          });
+          savePhotos();
+          renderGallery();
+          fileInput.value = '';
+          fileNamePreview.textContent = '';
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Авторизация
+      function login() {
+        if (adminPassword.value === ADMIN_PASSWORD) {
+          isAdmin = true;
+          sessionStorage.setItem('cyber_admin', 'true');
+          updateUI();
+          adminPassword.value = '';
+        } else {
+          alert('[ACCESS DENIED] Неверный код доступа');
+        }
+      }
+
+      function logout() {
+        isAdmin = false;
+        sessionStorage.removeItem('cyber_admin');
+        updateUI();
+      }
+
+      // Обновление интерфейса
+      function updateUI() {
+        if (isAdmin) {
+          loginBtn.style.display = 'none';
+          logoutBtn.style.display = 'inline-block';
+          userStatus.innerHTML = '[ STATUS: <span style="color:#00ff88;">ADMIN</span> ]';
+          addPhotoSection.style.display = 'block';
+        } else {
+          loginBtn.style.display = 'inline-block';
+          logoutBtn.style.display = 'none';
+          userStatus.innerHTML = '[ STATUS: <span style="color:#ff3860;">GUEST</span> ]';
+          addPhotoSection.style.display = 'none';
+        }
+        renderGallery();
+      }
+
+      // Инициализация
+      function init() {
+        loadPhotos();
+        
+        // Проверка сессии
+        isAdmin = sessionStorage.getItem('cyber_admin') === 'true';
+        updateUI();
+
+        // Обработчики событий
+        loginBtn.addEventListener('click', login);
+        logoutBtn.addEventListener('click', logout);
+        
+        adminPassword.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') login();
+        });
+
+        addBtn.addEventListener('click', () => {
+          if (!isAdmin) return;
+          
+          const url = urlInput.value.trim();
+          const file = fileInput.files[0];
+
+          if (url) addPhotoFromURL(url);
+          if (file) addPhotoFromFile(file);
+          
+          if (!url && !file) {
+            alert('[ERROR] Введите URL или выберите файл');
+          }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+          fileNamePreview.textContent = e.target.files[0]?.name || '';
+        });
+      }
+
+      // Запуск
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
